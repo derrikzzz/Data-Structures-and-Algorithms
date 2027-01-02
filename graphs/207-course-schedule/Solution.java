@@ -15,9 +15,15 @@ public class Solution {
         int[] inDegrees = new int[numCourses];
 
         for (int[] p : prerequisites) {
-            graph.get(p[1]).add(p[0]); // b -> a, [a, b]
-            // p = [a, b]: take b before a. The edge b -> a points INTO a, so a gets one
-            // more prerequisite. In-degree goes up for whichever node the edge points to.
+            // p = [a, b] means "to take a, you must first take b".
+            //   p[0] = a: the course you want to take
+            //   p[1] = b: its prerequisite, which comes FIRST
+            // e.g. [1, 0]: take 0 first, then 1.
+
+            // Edge b -> a reads "finishing b unlocks a".
+            graph.get(p[1]).add(p[0]);
+
+            // a now waits on one more prerequisite (the edge points INTO a).
             inDegrees[p[0]]++;
         }
 
